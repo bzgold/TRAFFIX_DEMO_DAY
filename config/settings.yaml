@@ -1,0 +1,176 @@
+# TRAFFIX Configuration
+
+# Regions
+regions:
+  - District of Columbia
+  - Virginia
+  - All
+
+region_mapping:
+  dc: "District of Columbia"
+  va: "Virginia"
+  all: "All"
+
+# POC Date Constraints
+poc_date_range:
+  start: "2025-10-19"
+  end: "2025-11-02"
+
+# Database
+database:
+  schema: public
+  tables:
+    events: public.events
+    weather: public.weather
+    trips: public.trips
+  pool_size: 10
+  max_overflow: 20
+
+# LLM Configuration
+llm:
+  model: gpt-4o
+  temperature: 0.7
+  max_tokens: 2000
+  streaming: true
+
+# Embeddings
+embeddings:
+  model: text-embedding-3-small
+  dimensions: 1536
+  batch_size: 100
+
+# Vector Store
+vector_store:
+  collection_name: traffix_context
+  distance_metric: cosine
+  vector_size: 1536
+
+# RAG Configuration
+rag:
+  chunk_size: 600
+  chunk_overlap: 100
+  top_k: 5
+  similarity_threshold: 0.7
+  
+  # Retriever weights for ensemble
+  retriever_weights:
+    naive: 0.3
+    bm25: 0.3
+    multi_query: 0.4
+
+# Tavily API
+tavily:
+  search_depth: advanced
+  max_results: 5
+  include_domains: []
+  exclude_domains: []
+
+# Agent Configuration
+agents:
+  supervisor:
+    name: Supervisor
+    role: Task Router and Orchestrator
+    
+  research:
+    name: Research Agent
+    role: Data Analyst and Information Gatherer
+    max_iterations: 3
+    
+  writer:
+    name: Writer Agent
+    role: Storyteller and Report Generator
+    
+  editor:
+    name: Editor Agent
+    role: Quality Checker and Refiner
+    
+  evaluator:
+    name: Evaluator Agent
+    role: QA and Metrics Scorer
+
+# Report Modes
+report_modes:
+  quick:
+    name: Quick Mode
+    description: Daily digest with key insights
+    max_words: 500
+    
+  deep:
+    name: Deep Mode
+    description: Multi-section research report
+    sections:
+      - Executive Summary
+      - Traffic Patterns Analysis
+      - Incident Analysis
+      - Weather Impact
+      - Contributing Factors
+      - Recommendations
+    max_words: 3000
+    
+  pdf_reader:
+    name: PDF Reader Mode
+    description: Document analysis and Q&A
+    max_pages: 50
+
+# Detail Levels (for "Ask the Analyst")
+detail_levels:
+  executive:
+    name: Executive
+    description: Concise 2-3 sentence summaries, business tone
+    max_sentences: 3
+    tone: business
+    
+  manager:
+    name: Manager
+    description: Contextual + actionable insights
+    max_words: 300
+    tone: balanced
+    
+  analyst:
+    name: Analyst
+    description: Deep causal reasoning with numeric comparisons
+    max_words: 800
+    tone: technical
+
+# RAGAS Evaluation
+evaluation:
+  metrics:
+    - context_precision
+    - context_recall
+    - faithfulness
+    - answer_relevancy
+    - context_entity_recall
+  test_size: 20
+  random_seed: 42
+
+# Visualization
+visualization:
+  map:
+    default_zoom: 10
+    center:
+      dc:
+        lat: 38.9072
+        lon: -77.0369
+      va:
+        lat: 37.4316
+        lon: -78.6569
+    
+  incident_colors:
+    crash: red
+    roadwork: orange
+    weather: blue
+    congestion: yellow
+    other: gray
+
+# Caching
+cache:
+  enabled: true
+  ttl: 3600  # seconds
+  max_size: 1000
+
+# Logging
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: logs/traffix.log
+
